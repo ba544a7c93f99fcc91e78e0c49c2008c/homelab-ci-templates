@@ -35,6 +35,10 @@ on:
         description: "Arguments de build, un NOM=valeur par ligne (ex. GIT_SHA=<sha du commit>)"
         type: string
         default: ""
+      keep-versions:
+        description: "Versions du paquet gardées par la rétention (défaut 2 = N-2). Plus haut si le tag déployé est épinglé à la main et peut rester derrière plusieurs builds."
+        type: number
+        default: 2
 
 permissions:
   contents: read
@@ -89,4 +93,4 @@ jobs:
         with:
           package-name: ${{ steps.img.outputs.name }}
           package-type: container
-          min-versions-to-keep: 2
+          min-versions-to-keep: ${{ inputs.keep-versions }}
